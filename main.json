@@ -1,0 +1,21 @@
+{
+   "Resources": {
+       "network" : {
+           "Type" : "AWS::EC2::VPC",
+           "Properties" : {
+               "CidrBlock" : "10.0.0.0/22",
+               "Tags" : [ 
+                   {"Key" : "Name", "Value" : "production"} 
+               ]
+           }
+       },
+    "Subnet" : {
+   "Type" : "AWS::EC2::Subnet",
+   "Properties" : {
+      "VpcId" : { "Ref" : "network" },
+      "CidrBlock" : "10.0.0.0/24",
+      "Tags" : [ { "Key" : "Name", "Value" : "production-subnet-1" } ]
+   }
+}
+   }
+}

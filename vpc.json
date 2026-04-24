@@ -1,0 +1,50 @@
+{ "AWSTemplateFormatVersion" : "2010-09-09",
+
+  "Description" : "This template creates a VPC and a subnet. The CIDR blocks for both the VPC and the subnet can be specified as parameters when launching the stack. If no values are provided, the default CIDR blocks will be used.",
+    "Parameters" : {
+  "networkcidr" : {
+    "Description" : "Enter the CIDR block for the VPC. Default is 10.0.0.0/22.",
+    "Type" : "String",
+    "Default" : ""
+    
+  },
+  "subnetcidr" : {
+    "Description" : "Enter the CIDR block for the subnet. Default is 10.0.0.0/23.",
+    "Type" : "String",
+    "Default" : ""
+    
+  }
+
+},
+   "Resources": {
+       "network" : {
+           "Type" : "AWS::EC2::VPC",
+           "Properties" : {
+               "CidrBlock" : { "Ref" : "networkcidr" },
+               "Tags" : [ 
+                   {"Key" : "Name", "Value" : "production"} 
+               ]
+           }
+       },
+
+"Subnet" : {
+   "Type" : "AWS::EC2::Subnet",
+   "Properties" : {
+      "VpcId" : { "Ref" : "network" },
+      "CidrBlock" : { "Ref" : "subnetcidr" },
+      "Tags" : [ { "Key" : "Name", "Value" : "production-subnet-1" } ]
+   }
+}
+   },
+   "Outputs" : {
+  "outputvpc" : {
+    "Description" : "Output of VPC ID",
+    "Value" : { "Ref" : "network" }
+  },
+  "outputsubnet" : {
+    "Description" : "Output of Subnet ID",
+    "Value" : { "Ref" : "Subnet" }
+  }
+}
+
+}
